@@ -1,41 +1,32 @@
-# Gabriel Bartmanovicz — sistema visual
+# gabrielwllnb.dev — design system
 
-Direção atual: leve, clara e espaçosa. Em 3 de dezembro de 2026 o usuário refinou o conceito editorial vermelho com referências Bevel e Things e pediu menos elementos simultâneos e mais espaço para os componentes respirarem. Esta orientação prevalece sobre o uso anterior de grandes fundos vermelhos e sobre densidade, alinhamento e dimensões prescritas pelo kit.
+A one-page, English-only signup for Gabriel Bartmanovicz's newsletter for junior developers. Next.js static export, TypeScript, Tailwind v4 (plain CSS in `app/globals.css`). The resume and portfolio live at resume.gabrielwllnb.dev.
 
-## Produto e implementação
+Direction chosen on 7 December 2026: light, centred pitch, with blurred halftone light rising from the bottom of the first screen. It replaces the earlier Portuguese portfolio system.
 
-Portfólio pessoal em português para conhecer a atuação, os projetos e a experiência de Gabriel. Next.js, TypeScript e Tailwind são requisitos explícitos. O Next exporta páginas estáticas em `out/`.
+## Tokens
 
-## Tokens e composição
+- Paper `#fbfbfa`, text `#141416`, secondary text `#5c6067`, rules `#e3e3e0`.
+- Red `#e10600` is the only accent: the full stop in the wordmark and headline, the Subscribe button, and the halftone. Links on hover use `#b01e15` for contrast.
+- Halftone palette (faint to strong): `#f8d6cf #f3ad9f #ee8270 #e85741 #e3301f #e10600`.
+- Type: Geist for everything, Geist Mono for fine print. Headline 600, `clamp(40px, 5.2vw, 72px)`, tracking -0.04em, line height 0.98. Lead 22px (20px on phones), body 16px.
+- 12-column grid, 1280px max, 24px gutters; 4 columns below 760px.
+- Radii: field 10px, button 6px.
 
-- Canvas branco `#ffffff`; superfície suave `#f5f6f8`; texto `#222326`; apoio `#62666d`.
-- Vermelho original `#e10600` como assinatura. Links usam `#b22017` para contraste; seleção usa fundo vermelho muito claro. Contato em `#fff0ed`.
-- Tipografia nativa: `-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`. Títulos 600, apoio 400. Tracking de títulos entre -0.025em e -0.035em.
-- Corpo de leitura 18px, introduções 20–24px. Metadados 13–16px.
-- Container principal de 1040px; experiências até 850px. Gutter de 48px, 24px no celular e 20px nas telas estreitas.
-- Seções com 160px de respiro superior no desktop e 112px no celular. Conteúdo pode exceder um viewport para preservar espaço e leitura.
-- Raio de 20–32px para superfícies. Botões cápsula. Sem sombras decorativas pesadas.
+## Layout
 
-## Hierarquia e revelação progressiva
+- The hero alone fills the first screen (`min-height: 100svh`): wordmark and a pause button at the top, then the headline, lead, body, email field and fine print, centred and set slightly above the middle.
+- The footer (name, city, links) starts below the fold, separated by a 1px rule.
 
-- Hero: nome, atuação e uma ação, centralizados. Sem ilustração abstrata, métricas ou faixas adicionais.
-- Navegação: cápsula branca translúcida, funcional sobre o conteúdo, com blur limitado à própria região. Variante sólida com preferência de transparência reduzida.
-- Projetos: seleção explícita, um projeto visível por vez. Resumo e diagrama antes; arquitetura, limites e repositório na expansão.
-- Experiência: empresas e papéis visíveis; resultados e descrições em disclosures nativos, uma experiência aberta por vez.
-- Sobre: apresentação curta; formação e liderança sob demanda; retrato real.
-- Contato: ação de e-mail e cópia com feedback real.
+## Backdrop
 
-## Movimento
+- A canvas of halftone dots whose size rises from the bottom edge, strongest in the middle, drifting with a slow wave at about 30fps. Dots swell gently around the pointer.
+- The canvas is blurred 3px so the dots read as soft light, not print.
+- A still grey noise texture sits on top in overlay blend: it shows on the colour and leaves the paper clean. It does not move.
+- A soft red radial bloom behind the dots breathes on an 8s loop.
 
-- Momento focal: o resumo do projeto abre espaço, no mesmo painel, para arquitetura e decisões. O recorte cresce no eixo vertical; o fechamento usa o caminho inverso.
-- WAAPI começa nos valores em apresentação. Alternar rapidamente não bloqueia input nem pula para um valor lógico distante.
-- Entrada de 420ms, saída de 260ms, easing `cubic-bezier(.16,1,.3,1)`.
-- Reduced motion: crossfade de 120ms sem recorte espacial. Entrada do hero removida; estados continuam visíveis.
-- Hero tem uma entrada única de 600ms e 8px. Nenhuma revelação de scroll, loop, autoplay, WebGL ou biblioteca de animação.
-- Foco visível, Escape para recolher e retornar ao controle; conteúdo coberto fica inert. Abas suportam setas, Home e End. Menu usa dialog nativo.
+## Motion
 
-## Evidência e limites
-
-Fontes: currículo fornecido, perfil https://github.com/obielwb e repositórios Credit Portfolio Optimizer, Horizon e Pandemica. Retrato obtido do perfil público. Diagramas são representações conceituais; não são screenshots nem benchmarks. Trabalhos acadêmicos mantêm seu contexto e autoria de equipe.
-
-A versão instalada do binário Impeccable não oferece `motion-capture`. `scripts/capture-motion.mjs` registra capturas equivalentes por timeline WAAPI e amostras de rAF natural, com limitações explícitas nos relatórios. Não inferir desempenho em hardware móvel ou rede 4G a partir de headless desktop.
+- Entrance: the hero text rises 14px out of a 6px blur, 900ms, staggered by 70ms, easing `cubic-bezier(.16,1,.3,1)`.
+- The pause button in the header stops the halftone and the bloom (required for motion that runs longer than 5s).
+- Reduced motion: no entrance, no animation; the halftone is drawn once and the pause button is hidden.
