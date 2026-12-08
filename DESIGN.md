@@ -1,6 +1,6 @@
 # gabrielwllnb.dev — design system
 
-A one-page, English-only signup for Gabriel Bartmanovicz's newsletter for junior developers. Next.js static export, TypeScript, Tailwind v4 (plain CSS in `app/globals.css`). The resume and portfolio live at resume.gabrielwllnb.dev.
+A one-page, English-only signup for Gabriel Bartmanovicz's newsletter for junior developers. Next.js static export, TypeScript, Tailwind v4 (plain CSS in `app/globals.css`).
 
 Direction chosen on 7 December 2026: light, centred pitch, with blurred halftone light rising from the bottom of the first screen. It replaces the earlier Portuguese portfolio system.
 

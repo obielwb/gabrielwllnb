@@ -42,7 +42,6 @@ export function Newsletter() {
     <footer className="foot wrap">
       <span>Gabriel Bartmanovicz · São Paulo, Brazil</span>
       <nav aria-label="Links">
-        <a href="https://resume.gabrielwllnb.dev">Resume and projects</a>
         <a href="https://www.instagram.com/gabrielwllnb" target="_blank" rel="noopener noreferrer">Instagram</a>
         <a href="https://www.linkedin.com/in/gabriel-bartmanovicz" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a href="https://github.com/obielwb" target="_blank" rel="noopener noreferrer">GitHub</a>
