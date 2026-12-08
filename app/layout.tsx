@@ -1,46 +1,30 @@
-import type { Metadata } from "next";
-import { Inter } from "next/font/google";
-import localFont from "next/font/local";
-import "./globals.css";
+import type { Metadata, Viewport } from 'next';
+import './globals.css';
 
-const satoshi = localFont({
-  src: [
-    {
-      path: "./fonts/Satoshi-Variable.woff2",
-      weight: "300 900",
-      style: "normal",
-    },
-    {
-      path: "./fonts/Satoshi-VariableItalic.woff2",
-      weight: "300 900",
-      style: "italic",
-    },
-  ],
-  variable: "--font-satoshi",
-  display: "swap",
-  adjustFontFallback: false,
-});
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
+const origin = 'https://gabrielwllnb.dev';
 
 export const metadata: Metadata = {
-  title: "Lorem Ipsum",
-  description: "A minimal personal introduction.",
+  metadataBase: new URL(origin),
+  alternates: { canonical: '/' },
+  title: 'Gabriel Bartmanovicz — Newsletter',
+  description: 'Technical depth for junior developers in the age of AI. Fundamentals, real systems and the decisions behind them, by Gabriel Bartmanovicz.',
+  icons: { icon: '/assets/favicon.svg' },
+  openGraph: {
+    title: 'Technical depth for developers just starting out',
+    description: 'A newsletter for junior developers in the age of AI, by Gabriel Bartmanovicz.',
+    url: origin,
+    locale: 'en_US',
+    type: 'website',
+    images: [{ url: '/assets/share.jpg', width: 1440, height: 900 }],
+  },
+  twitter: { card: 'summary_large_image' },
+  other: { 'page-type': 'software', 'site-kind': 'software' },
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
-  return (
-    <html
-      lang="en"
-      className={`${satoshi.variable} ${inter.variable} h-full bg-paper`}
-    >
-      <body className="min-h-full bg-paper bg-paper-texture bg-[length:220px_220px] bg-repeat bg-blend-soft-light font-sans text-ink antialiased">
-        {children}
-      </body>
-    </html>
-  );
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#e10600' };
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return <html lang="en" data-type="software" data-radius="sharp" data-buttons="pill" data-motion="quiet">
+    <body>{children}</body>
+  </html>;
 }

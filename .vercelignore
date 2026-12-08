@@ -1,0 +1,15 @@
+.taste-skill/
+.impeccable/
+.openai/
+shots/
+test-results/
+playwright-report/
+dist/
+out/
+node_modules/
+docs/
+tests/
+scripts/
+*.tsbuildinfo
+.env*
+.vercel/
