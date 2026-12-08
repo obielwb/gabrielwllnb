@@ -32,7 +32,7 @@ export function Newsletter() {
         <section className="intro" aria-labelledby="title">
           <h1 id="title">Technical depth for developers just starting out<span>.</span></h1>
           <p className="lead">AI already writes code. Understanding why it works, and noticing when it doesn’t, is still your job.</p>
-          <p className="body">A newsletter for junior developers about fundamentals, real systems and the decisions behind them. Written by me, Gabriel, a software engineer in São Paulo.</p>
+          <p className="body">A newsletter for junior developers about fundamentals, real systems and the decisions behind them.</p>
           <SubscribeForm />
           <p className="fineprint">No spam. Unsubscribe in one click from any email.</p>
         </section>
